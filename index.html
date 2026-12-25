@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zi (Winston) Wang</title>
+  <meta name="description" content="Zi (Winston) Wang — M.S. Financial Engineering at UIUC. Commodities &amp; equities options trader and researcher.">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #111827;
+      --body: #2F3A4A;
+      --muted: #64748B;
+      --marker: #94A3B8;
+      --rule: #E6EAF0;
+      --cobalt: #0047AB;
+      --cobalt-hover: #003380;
+      --cobalt-underline: rgba(0, 71, 171, 0.28);
+      --c0: #E8EDF4;
+      --c1: #B6CFF0;
+      --c2: #7BA3DE;
+      --c3: #3D6FC4;
+      --c4: #0047AB;
+      --cell: 12px;
+      --gap: 3px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--body);
+      font-size: 14px;
+      line-height: 1.56;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::selection {
+      background: rgba(0, 71, 171, 0.14);
+      color: var(--ink);
+    }
+
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 54px 24px 44px;
+    }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--cobalt-underline);
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--cobalt-hover);
+      text-decoration-color: var(--cobalt-hover);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .intro {
+      min-width: 0;
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .social {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .social a:hover {
+      color: var(--cobalt);
+    }
+
+    .social svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .affiliation {
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--body);
+      max-width: 48ch;
+      text-wrap: pretty;
+      margin: 0;
+    }
+
+    .tagline + .tagline {
+      margin-top: 10px;
+    }
+
+    .profile-pic {
+      width: 176px;
+      height: 176px;
+      object-fit: cover;
+      object-position: 50% 22%;
+      border-radius: 10px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .portrait-frame {
+      flex-shrink: 0;
+      padding: 3px;
+      background: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 0 0 4px rgba(0, 71, 171, 0.10);
+      line-height: 0;
+    }
+
+    .contact a.email {
+      color: var(--cobalt);
+      text-decoration-color: var(--cobalt-underline);
+    }
+
+    .edu-list li .edu-detail {
+      color: var(--body);
+    }
+
+    /* Contribution heatmap */
+    .contrib {
+      display: block;
+      margin: 28px 0 34px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contrib:hover .contrib-count {
+      color: var(--cobalt);
+    }
+
+    .contrib-scroll {
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+
+    .contrib-months {
+      position: relative;
+      height: 19px;
+      font-size: 11.5px;
+      line-height: 1;
+      color: var(--muted);
+    }
+
+    .contrib-months span {
+      position: absolute;
+      top: 1px;
+      white-space: nowrap;
+    }
+
+    .contrib-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, var(--cell));
+      grid-auto-columns: var(--cell);
+      gap: var(--gap);
+    }
+
+    .contrib-cell {
+      width: var(--cell);
+      height: var(--cell);
+      border-radius: 2px;
+    }
+
+    .contrib-cell[data-level="0"] { background: var(--c0); }
+    .contrib-cell[data-level="1"] { background: var(--c1); }
+    .contrib-cell[data-level="2"] { background: var(--c2); }
+    .contrib-cell[data-level="3"] { background: var(--c3); }
+    .contrib-cell[data-level="4"] { background: var(--c4); }
+
+    .contrib-cell[data-date]:hover {
+      outline: 1px solid rgba(17, 24, 39, 0.28);
+      outline-offset: -1px;
+    }
+
+    .contrib-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+
+    .contrib-count {
+      transition: color 0.15s ease;
+    }
+
+    .contrib-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .contrib-legend .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .contrib-legend .label {
+      margin: 0 3px;
+    }
+
+    #contrib-tooltip {
+      position: fixed;
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 4px 9px;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--ink);
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(17, 24, 39, 0.08);
+      z-index: 20;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 32px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 11px;
+    }
+
+    .group-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 18px 0 8px;
+    }
+
+    .group-label.first {
+      margin-top: 12px;
+    }
+
+    .cat-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      margin: 13px 0 5px;
+    }
+
+    .cat-label.first {
+      margin-top: 6px;
+    }
+
+    ul.list {
+      list-style: disc;
+      padding-left: 1.15em;
+    }
+
+    ul.list li {
+      padding-left: 0.12em;
+      margin-bottom: 7px;
+      line-height: 1.54;
+      color: var(--body);
+      text-wrap: pretty;
+    }
+
+    ul.list li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.list li::marker {
+      color: var(--marker);
+    }
+
+    .lead {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .proj-link {
+      font-weight: 500;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    @media (min-width: 720px) {
+      .clause-nowrap {
+        white-space: nowrap;
+      }
+    }
+
+    .misc-text {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--body);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 38px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer a {
+      color: var(--body);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--cobalt);
+      text-decoration: underline;
+      text-decoration-color: var(--cobalt);
+    }
+
+    footer .sep {
+      color: #CBD5E1;
+      user-select: none;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding: 32px 20px 40px;
+      }
+
+      .header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .profile-pic {
+        width: 148px;
+        height: 148px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .contrib {
+        margin: 24px 0 28px;
+      }
+
+      .contrib-legend {
+        display: none;
+      }
+
+      section {
+        margin-bottom: 28px;
+      }
+
+      footer {
+        margin-top: 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      a, .contrib-count {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <div class="intro">
+        <h1>Hi, I'm Zi (Winston) Wang</h1>
+        <div class="contact">
+          <a class="email" href="mailto:winztonfas@gmail.com">winztonfas@gmail.com</a>
+          <span class="social">
+            <a href="https://github.com/winztonfas" aria-label="GitHub" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ziwinstonwang" aria-label="LinkedIn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </span>
+        </div>
+        <p class="affiliation">M.S. Financial Engineering @ UIUC</p>
+        <p class="tagline">Consistent commodities &amp; equities options trader and researcher, recently getting into prediction markets.</p>
+        <p class="tagline">Interested in derivatives pricing, volatility risk, and systematic strategies.</p>
+      </div>
+      <div class="portrait-frame"><img src="profile.jpg" alt="Zi (Winston) Wang" class="profile-pic"></div>
+    </header>
+
+    <a class="contrib" id="contrib" href="https://github.com/winztonfas" target="_blank" rel="noopener" aria-label="GitHub contribution activity for winztonfas">
+      <div class="contrib-scroll">
+        <div class="contrib-months"></div>
+        <div class="contrib-grid"></div>
+      </div>
+      <div class="contrib-meta">
+        <span class="contrib-count">528 contributions in the last year</span>
+        <span class="contrib-legend" aria-hidden="true">
+          <span class="label">Less</span>
+          <span class="swatch" style="background: var(--c0)"></span>
+          <span class="swatch" style="background: var(--c1)"></span>
+          <span class="swatch" style="background: var(--c2)"></span>
+          <span class="swatch" style="background: var(--c3)"></span>
+          <span class="swatch" style="background: var(--c4)"></span>
+          <span class="label">More</span>
+        </span>
+      </div>
+    </a>
+
+    <section aria-labelledby="working-heading">
+      <h2 id="working-heading">What I'm working on:</h2>
+      <ul class="list">
+        <li><span class="lead">M.S. Financial Engineering @ UIUC</span> <span class="muted nowrap">(Aug&nbsp;2026&nbsp;–&nbsp;Dec&nbsp;2027)</span> — Admission Scholarship ($3,000).</li>
+        <li><span class="lead">Treasurer, UIUC Financial Engineering Club</span>.</li>
+        <li><span class="lead">Active Trading (3+ years)</span> — actively trading commodity futures &amp; options and US equity options.</li>
+        <li><span class="lead">Commodity Derivatives Research Platform</span> — Chinese futures &amp; options data with IV &amp; Greeks, plus CME data. <a href="https://fasresearch-demo.pages.dev" target="_blank" rel="noopener" class="nowrap">Live demo</a></li>
+        <li><span class="lead">Delta-Neutral Options Volatility &amp; Dynamic Hedging</span> — short-strangle commodity options volatility &amp; futures delta-hedging research.</li>
+        <li><a href="https://github.com/winztonfas/ai-trading-rsi-framework" target="_blank" rel="noopener" class="proj-link">AI Trading RSI Framework</a> — designing a 3-layer bounded recursive self-improvement architecture with pre-registered replay and statistical/risk gates.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="work-heading">
+      <h2 id="work-heading">Experience &amp; education:</h2>
+
+      <h3 class="group-label first">Experience</h3>
+      <ul class="list">
+        <li><span class="lead">Boniu Private Securities</span> — Quantitative Research Intern <span class="muted nowrap">(May&nbsp;–&nbsp;Jul&nbsp;2026)</span>: commodity futures sector indices &amp; systematic alpha.</li>
+        <li><span class="lead">Jifu Capital</span> — Quantitative Research Intern <span class="muted nowrap">(Sep&nbsp;–&nbsp;Nov&nbsp;2025)</span>.</li>
+        <li><span class="lead">Youce Quantitative Technology</span> — Quantitative Research Intern <span class="muted nowrap">(Jul&nbsp;–&nbsp;Aug&nbsp;2025)</span>: futures rollover system &amp; order flow.</li>
+        <li><span class="lead">Yuekai Securities</span> — Wealth Management Intern <span class="muted nowrap">(Jun&nbsp;–&nbsp;Aug&nbsp;2024)</span>: equity valuation &amp; portfolio risk analysis.</li>
+        <li><span class="lead">Zhengxin Futures</span> — Commodity Futures Research Intern <span class="muted nowrap">(Jun – Jul 2023)</span> &amp; Part-Time Broker <span class="muted nowrap">(Jul 2024 – Dec 2025)</span>: lithium carbonate fundamentals &amp; relative value.</li>
+      </ul>
+
+      <h3 class="group-label">Education</h3>
+      <ul class="list edu-list">
+        <li><span class="lead">University of Illinois Urbana-Champaign</span> — M.S. in Financial Engineering <span class="muted nowrap">(Aug&nbsp;2026&nbsp;–&nbsp;Dec&nbsp;2027)</span>, Admission Scholarship: $3,000</li>
+        <li><span class="lead">ISCTE – University Institute of Lisbon</span> — Exchange Program <span class="muted nowrap">(Feb&nbsp;2025&nbsp;–&nbsp;Jul&nbsp;2025)</span>, Scholarship: $1,430</li>
+        <li><span class="lead">City University of Macau</span> — B.A. in Applied Economics, Finance Elite Cohort <span class="muted nowrap">(Aug&nbsp;2022&nbsp;–&nbsp;Jun&nbsp;2026)</span>, 3.89/4.00, Dean's List, Scholarship: $2,860</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects:</h2>
+
+      <h4 class="cat-label first">Quant &amp; Derivatives</h4>
+      <ul class="list">
+        <li><a href="https://fasresearch-demo.pages.dev" target="_blank" rel="noopener" class="proj-link">Commodity Derivatives Research Platform</a> — Chinese futures &amp; options and CME data <span class="nowrap">(live demo)</span></li>
+        <li><span class="lead">Delta-Neutral Options Volatility &amp; Dynamic Hedging</span> — short-strangle volatility research and futures delta-hedging framework</li>
+        <li><a href="https://github.com/winztonfas/fin556-group4" target="_blank" rel="noopener" class="proj-link">FIN 556 Group 4 CME Futures Portal</a> — CME futures price discovery &amp; liquidity</li>
+        <li><a href="https://github.com/winztonfas/AlphaResearch_LC_Futures" target="_blank" rel="noopener" class="proj-link">Lithium Carbonate Futures Alpha Research</a> — alpha research on lithium carbonate futures</li>
+        <li><a href="https://github.com/winztonfas/uiuc_commodity_research" target="_blank" rel="noopener" class="proj-link">US Commodities &amp; Chinese Sectors</a> — US commodity futures as predictors of Chinese sector returns</li>
+      </ul>
+
+      <h4 class="cat-label">AI &amp; ML</h4>
+      <ul class="list">
+        <li><a href="https://github.com/winztonfas/GAN-Method_application_in_ChinaA-Share_market" target="_blank" rel="noopener" class="proj-link">GAN-SDF Asset Pricing on China <span class="nowrap">A-Shares</span></a> — 2.31 out-of-sample Sharpe, 1,100+ <span class="nowrap">A-shares</span> <span class="muted nowrap">(2023–2025)</span></li>
+        <li><a href="https://github.com/winztonfas/ai-trading-rsi-framework" target="_blank" rel="noopener" class="proj-link">AI Trading RSI Reference Framework</a> — bounded recursive self-improvement architecture &amp; risk audit</li>
+      </ul>
+
+      <h4 class="cat-label">Web &amp; Tools</h4>
+      <ul class="list">
+        <li><a href="https://github.com/winztonfas/CityU-Tracker" target="_blank" rel="noopener" class="proj-link">CityU-Tracker</a> — anonymous graduate admissions tracker for CityU Macau students</li>
+        <li><a href="https://github.com/winztonfas/mainland_future-code-searcher" target="_blank" rel="noopener" class="proj-link">Mainland Futures Contract Searcher</a> — lookup of mainland futures contract codes &amp; Chinese names</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="misc-heading">
+      <h2 id="misc-heading">Misc:</h2>
+      <p class="misc-text">3 years in the gym, 1 year climbing, and getting back into Muay Thai.</p>
+    </section>
+
+    <footer>
+      <a href="https://github.com/winztonfas" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://www.linkedin.com/in/ziwinstonwang" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="mailto:winztonfas@gmail.com">winztonfas@gmail.com</a>
+    </footer>
+  </main>
+
+  <div id="contrib-tooltip" role="tooltip"></div>
+
+  <script id="contrib-inline" type="application/json">{"total":{"lastYear":528},"contributions":[{"date":"2025-12-21","count":0,"level":0},{"date":"2025-12-22","count":3,"level":1},{"date":"2025-12-23","count":0,"level":0},{"date":"2025-12-24","count":0,"level":0},{"date":"2025-12-25","count":0,"level":0},{"date":"2025-12-26","count":0,"level":0},{"date":"2025-12-27","count":0,"level":0},{"date":"2025-12-28","count":0,"level":0},{"date":"2025-12-29","count":0,"level":0},{"date":"2025-12-30","count":0,"level":0},{"date":"2025-12-31","count":0,"level":0},{"date":"2026-01-01","count":0,"level":0},{"date":"2026-01-02","count":0,"level":0},{"date":"2026-01-03","count":0,"level":0},{"date":"2026-01-04","count":0,"level":0},{"date":"2026-01-05","count":0,"level":0},{"date":"2026-01-06","count":0,"level":0},{"date":"2026-01-07","count":0,"level":0},{"date":"2026-01-08","count":0,"level":0},{"date":"2026-01-09","count":0,"level":0},{"date":"2026-01-10","count":0,"level":0},{"date":"2026-01-11","count":0,"level":0},{"date":"2026-01-12","count":0,"level":0},{"date":"2026-01-13","count":0,"level":0},{"date":"2026-01-14","count":5,"level":1},{"date":"2026-01-15","count":0,"level":0},{"date":"2026-01-16","count":0,"level":0},{"date":"2026-01-17","count":0,"level":0},{"date":"2026-01-18","count":0,"level":0},{"date":"2026-01-19","count":0,"level":0},{"date":"2026-01-20","count":0,"level":0},{"date":"2026-01-21","count":0,"level":0},{"date":"2026-01-22","count":0,"level":0},{"date":"2026-01-23","count":0,"level":0},{"date":"2026-01-24","count":0,"level":0},{"date":"2026-01-25","count":0,"level":0},{"date":"2026-01-26","count":0,"level":0},{"date":"2026-01-27","count":0,"level":0},{"date":"2026-01-28","count":0,"level":0},{"date":"2026-01-29","count":0,"level":0},{"date":"2026-01-30","count":0,"level":0},{"date":"2026-01-31","count":0,"level":0},{"date":"2026-02-01","count":0,"level":0},{"date":"2026-02-02","count":1,"level":1},{"date":"2026-02-03","count":1,"level":1},{"date":"2026-02-04","count":0,"level":0},{"date":"2026-02-05","count":0,"level":0},{"date":"2026-02-06","count":0,"level":0},{"date":"2026-02-07","count":0,"level":0},{"date":"2026-02-08","count":0,"level":0},{"date":"2026-02-09","count":0,"level":0},{"date":"2026-02-10","count":0,"level":0},{"date":"2026-02-11","count":0,"level":0},{"date":"2026-02-12","count":0,"level":0},{"date":"2026-02-13","count":0,"level":0},{"date":"2026-02-14","count":0,"level":0},{"date":"2026-02-15","count":0,"level":0},{"date":"2026-02-16","count":0,"level":0},{"date":"2026-02-17","count":0,"level":0},{"date":"2026-02-18","count":0,"level":0},{"date":"2026-02-19","count":0,"level":0},{"date":"2026-02-20","count":0,"level":0},{"date":"2026-02-21","count":0,"level":0},{"date":"2026-02-22","count":0,"level":0},{"date":"2026-02-23","count":0,"level":0},{"date":"2026-02-24","count":0,"level":0},{"date":"2026-02-25","count":0,"level":0},{"date":"2026-02-26","count":0,"level":0},{"date":"2026-02-27","count":0,"level":0},{"date":"2026-02-28","count":0,"level":0},{"date":"2026-03-01","count":0,"level":0},{"date":"2026-03-02","count":0,"level":0},{"date":"2026-03-03","count":0,"level":0},{"date":"2026-03-04","count":0,"level":0},{"date":"2026-03-05","count":0,"level":0},{"date":"2026-03-06","count":0,"level":0},{"date":"2026-03-07","count":0,"level":0},{"date":"2026-03-08","count":0,"level":0},{"date":"2026-03-09","count":0,"level":0},{"date":"2026-03-10","count":0,"level":0},{"date":"2026-03-11","count":0,"level":0},{"date":"2026-03-12","count":2,"level":1},{"date":"2026-03-13","count":0,"level":0},{"date":"2026-03-14","count":0,"level":0},{"date":"2026-03-15","count":0,"level":0},{"date":"2026-03-16","count":0,"level":0},{"date":"2026-03-17","count":0,"level":0},{"date":"2026-03-18","count":0,"level":0},{"date":"2026-03-19","count":0,"level":0},{"date":"2026-03-20","count":0,"level":0},{"date":"2026-03-21","count":0,"level":0},{"date":"2026-03-22","count":0,"level":0},{"date":"2026-03-23","count":0,"level":0},{"date":"2026-03-24","count":0,"level":0},{"date":"2026-03-25","count":0,"level":0},{"date":"2026-03-26","count":0,"level":0},{"date":"2026-03-27","count":0,"level":0},{"date":"2026-03-28","count":0,"level":0},{"date":"2026-03-29","count":1,"level":1},{"date":"2026-03-30","count":0,"level":0},{"date":"2026-03-31","count":0,"level":0},{"date":"2026-04-01","count":0,"level":0},{"date":"2026-04-02","count":0,"level":0},{"date":"2026-04-03","count":0,"level":0},{"date":"2026-04-04","count":0,"level":0},{"date":"2026-04-05","count":0,"level":0},{"date":"2026-04-06","count":0,"level":0},{"date":"2026-04-07","count":0,"level":0},{"date":"2026-04-08","count":0,"level":0},{"date":"2026-04-09","count":0,"level":0},{"date":"2026-04-10","count":0,"level":0},{"date":"2026-04-11","count":0,"level":0},{"date":"2026-04-12","count":0,"level":0},{"date":"2026-04-13","count":1,"level":1},{"date":"2026-04-14","count":2,"level":1},{"date":"2026-04-15","count":0,"level":0},{"date":"2026-04-16","count":0,"level":0},{"date":"2026-04-17","count":0,"level":0},{"date":"2026-04-18","count":0,"level":0},{"date":"2026-04-19","count":0,"level":0},{"date":"2026-04-20","count":0,"level":0},{"date":"2026-04-21","count":0,"level":0},{"date":"2026-04-22","count":0,"level":0},{"date":"2026-04-23","count":0,"level":0},{"date":"2026-04-24","count":0,"level":0},{"date":"2026-04-25","count":0,"level":0},{"date":"2026-04-26","count":0,"level":0},{"date":"2026-04-27","count":0,"level":0},{"date":"2026-04-28","count":0,"level":0},{"date":"2026-04-29","count":0,"level":0},{"date":"2026-04-30","count":0,"level":0},{"date":"2026-05-01","count":0,"level":0},{"date":"2026-05-02","count":0,"level":0},{"date":"2026-05-03","count":0,"level":0},{"date":"2026-05-04","count":5,"level":1},{"date":"2026-05-05","count":0,"level":0},{"date":"2026-05-06","count":0,"level":0},{"date":"2026-05-07","count":0,"level":0},{"date":"2026-05-08","count":0,"level":0},{"date":"2026-05-09","count":0,"level":0},{"date":"2026-05-10","count":0,"level":0},{"date":"2026-05-11","count":0,"level":0},{"date":"2026-05-12","count":0,"level":0},{"date":"2026-05-13","count":0,"level":0},{"date":"2026-05-14","count":0,"level":0},{"date":"2026-05-15","count":0,"level":0},{"date":"2026-05-16","count":0,"level":0},{"date":"2026-05-17","count":0,"level":0},{"date":"2026-05-18","count":2,"level":1},{"date":"2026-05-19","count":1,"level":1},{"date":"2026-05-20","count":0,"level":0},{"date":"2026-05-21","count":0,"level":0},{"date":"2026-05-22","count":0,"level":0},{"date":"2026-05-23","count":0,"level":0},{"date":"2026-05-24","count":8,"level":1},{"date":"2026-05-25","count":3,"level":1},{"date":"2026-05-26","count":0,"level":0},{"date":"2026-05-27","count":0,"level":0},{"date":"2026-05-28","count":5,"level":1},{"date":"2026-05-29","count":6,"level":1},{"date":"2026-05-30","count":0,"level":0},{"date":"2026-05-31","count":0,"level":0},{"date":"2026-06-01","count":1,"level":1},{"date":"2026-06-02","count":1,"level":1},{"date":"2026-06-03","count":1,"level":1},{"date":"2026-06-04","count":0,"level":0},{"date":"2026-06-05","count":0,"level":0},{"date":"2026-06-06","count":0,"level":0},{"date":"2026-06-07","count":4,"level":1},{"date":"2026-06-08","count":1,"level":1},{"date":"2026-06-09","count":0,"level":0},{"date":"2026-06-10","count":0,"level":0},{"date":"2026-06-11","count":0,"level":0},{"date":"2026-06-12","count":0,"level":0},{"date":"2026-06-13","count":0,"level":0},{"date":"2026-06-14","count":0,"level":0},{"date":"2026-06-15","count":0,"level":0},{"date":"2026-06-16","count":0,"level":0},{"date":"2026-06-17","count":0,"level":0},{"date":"2026-06-18","count":0,"level":0},{"date":"2026-06-19","count":0,"level":0},{"date":"2026-06-20","count":0,"level":0},{"date":"2026-06-21","count":0,"level":0},{"date":"2026-06-22","count":1,"level":1},{"date":"2026-06-23","count":0,"level":0},{"date":"2026-06-24","count":0,"level":0},{"date":"2026-06-25","count":0,"level":0},{"date":"2026-06-26","count":6,"level":1},{"date":"2026-06-27","count":0,"level":0},{"date":"2026-06-28","count":5,"level":1},{"date":"2026-06-29","count":9,"level":1},{"date":"2026-06-30","count":0,"level":0},{"date":"2026-07-01","count":0,"level":0},{"date":"2026-07-02","count":1,"level":1},{"date":"2026-07-03","count":8,"level":1},{"date":"2026-07-04","count":0,"level":0},{"date":"2026-07-05","count":0,"level":0},{"date":"2026-07-06","count":5,"level":1},{"date":"2026-07-07","count":0,"level":0},{"date":"2026-07-08","count":2,"level":1},{"date":"2026-07-09","count":0,"level":0},{"date":"2026-07-10","count":0,"level":0},{"date":"2026-07-11","count":0,"level":0},{"date":"2026-07-12","count":0,"level":0},{"date":"2026-07-13","count":0,"level":0},{"date":"2026-07-14","count":0,"level":0},{"date":"2026-07-15","count":0,"level":0},{"date":"2026-07-16","count":0,"level":0},{"date":"2026-07-17","count":0,"level":0},{"date":"2026-07-18","count":0,"level":0},{"date":"2026-07-19","count":2,"level":1},{"date":"2026-07-20","count":0,"level":0},{"date":"2026-07-21","count":0,"level":0},{"date":"2026-07-22","count":0,"level":0},{"date":"2026-07-23","count":0,"level":0},{"date":"2026-07-24","count":0,"level":0},{"date":"2026-07-25","count":0,"level":0},{"date":"2026-07-26","count":0,"level":0},{"date":"2026-07-27","count":0,"level":0},{"date":"2026-07-28","count":0,"level":0},{"date":"2026-07-29","count":0,"level":0},{"date":"2026-07-30","count":0,"level":0},{"date":"2026-07-31","count":1,"level":1},{"date":"2026-08-01","count":0,"level":0},{"date":"2026-08-02","count":0,"level":0},{"date":"2026-08-03","count":0,"level":0},{"date":"2026-08-04","count":0,"level":0},{"date":"2026-08-05","count":0,"level":0},{"date":"2026-08-06","count":0,"level":0},{"date":"2026-08-07","count":0,"level":0},{"date":"2026-08-08","count":0,"level":0},{"date":"2026-08-09","count":0,"level":0},{"date":"2026-08-10","count":2,"level":1},{"date":"2026-08-11","count":0,"level":0},{"date":"2026-08-12","count":0,"level":0},{"date":"2026-08-13","count":0,"level":0},{"date":"2026-08-14","count":0,"level":0},{"date":"2026-08-15","count":0,"level":0},{"date":"2026-08-16","count":3,"level":1},{"date":"2026-08-17","count":0,"level":0},{"date":"2026-08-18","count":4,"level":1},{"date":"2026-08-19","count":10,"level":2},{"date":"2026-08-20","count":0,"level":0},{"date":"2026-08-21","count":0,"level":0},{"date":"2026-08-22","count":0,"level":0},{"date":"2026-08-23","count":5,"level":1},{"date":"2026-08-24","count":0,"level":0},{"date":"2026-08-25","count":0,"level":0},{"date":"2026-08-26","count":0,"level":0},{"date":"2026-08-27","count":3,"level":1},{"date":"2026-08-28","count":2,"level":1},{"date":"2026-08-29","count":0,"level":0},{"date":"2026-08-30","count":3,"level":1},{"date":"2026-08-31","count":0,"level":0},{"date":"2026-09-01","count":0,"level":0},{"date":"2026-09-02","count":0,"level":0},{"date":"2026-09-03","count":0,"level":0},{"date":"2026-09-04","count":0,"level":0},{"date":"2026-09-05","count":0,"level":0},{"date":"2026-09-06","count":3,"level":1},{"date":"2026-09-07","count":0,"level":0},{"date":"2026-09-08","count":0,"level":0},{"date":"2026-09-09","count":0,"level":0},{"date":"2026-09-10","count":0,"level":0},{"date":"2026-09-11","count":0,"level":0},{"date":"2026-09-12","count":3,"level":1},{"date":"2026-09-13","count":0,"level":0},{"date":"2026-09-14","count":0,"level":0},{"date":"2026-09-15","count":0,"level":0},{"date":"2026-09-16","count":2,"level":1},{"date":"2026-09-17","count":0,"level":0},{"date":"2026-09-18","count":0,"level":0},{"date":"2026-09-19","count":1,"level":1},{"date":"2026-09-20","count":2,"level":1},{"date":"2026-09-21","count":3,"level":1},{"date":"2026-09-22","count":0,"level":0},{"date":"2026-09-23","count":0,"level":0},{"date":"2026-09-24","count":0,"level":0},{"date":"2026-09-25","count":0,"level":0},{"date":"2026-09-26","count":1,"level":1},{"date":"2026-09-27","count":0,"level":0},{"date":"2026-09-28","count":0,"level":0},{"date":"2026-09-29","count":0,"level":0},{"date":"2026-09-30","count":0,"level":0},{"date":"2026-10-01","count":0,"level":0},{"date":"2026-10-02","count":0,"level":0},{"date":"2026-10-03","count":0,"level":0},{"date":"2026-10-04","count":0,"level":0},{"date":"2026-10-05","count":0,"level":0},{"date":"2026-10-06","count":0,"level":0},{"date":"2026-10-07","count":0,"level":0},{"date":"2026-10-08","count":0,"level":0},{"date":"2026-10-09","count":0,"level":0},{"date":"2026-10-10","count":0,"level":0},{"date":"2026-10-11","count":0,"level":0},{"date":"2026-10-12","count":0,"level":0},{"date":"2026-10-13","count":5,"level":1},{"date":"2026-10-14","count":1,"level":1},{"date":"2026-10-15","count":2,"level":1},{"date":"2026-10-16","count":0,"level":0},{"date":"2026-10-17","count":0,"level":0},{"date":"2026-10-18","count":0,"level":0},{"date":"2026-10-19","count":0,"level":0},{"date":"2026-10-20","count":0,"level":0},{"date":"2026-10-21","count":0,"level":0},{"date":"2026-10-22","count":10,"level":2},{"date":"2026-10-23","count":0,"level":0},{"date":"2026-10-24","count":0,"level":0},{"date":"2026-10-25","count":0,"level":0},{"date":"2026-10-26","count":19,"level":3},{"date":"2026-10-27","count":1,"level":1},{"date":"2026-10-28","count":17,"level":2},{"date":"2026-10-29","count":31,"level":4},{"date":"2026-10-30","count":5,"level":1},{"date":"2026-10-31","count":0,"level":0},{"date":"2026-11-01","count":4,"level":1},{"date":"2026-11-02","count":0,"level":0},{"date":"2026-11-03","count":1,"level":1},{"date":"2026-11-04","count":1,"level":1},{"date":"2026-11-05","count":1,"level":1},{"date":"2026-11-06","count":8,"level":1},{"date":"2026-11-07","count":2,"level":1},{"date":"2026-11-08","count":0,"level":0},{"date":"2026-11-09","count":2,"level":1},{"date":"2026-11-10","count":10,"level":2},{"date":"2026-11-11","count":0,"level":0},{"date":"2026-11-12","count":2,"level":1},{"date":"2026-11-13","count":5,"level":1},{"date":"2026-11-14","count":28,"level":4},{"date":"2026-11-15","count":4,"level":1},{"date":"2026-11-16","count":2,"level":1},{"date":"2026-11-17","count":8,"level":1},{"date":"2026-11-18","count":6,"level":1},{"date":"2026-11-19","count":1,"level":1},{"date":"2026-11-20","count":19,"level":3},{"date":"2026-11-21","count":1,"level":1},{"date":"2026-11-22","count":4,"level":1},{"date":"2026-11-23","count":3,"level":1},{"date":"2026-11-24","count":1,"level":1},{"date":"2026-11-25","count":0,"level":0},{"date":"2026-11-26","count":0,"level":0},{"date":"2026-11-27","count":11,"level":2},{"date":"2026-11-28","count":7,"level":1},{"date":"2026-11-29","count":0,"level":0},{"date":"2026-11-30","count":13,"level":2},{"date":"2026-12-01","count":13,"level":2},{"date":"2026-12-02","count":3,"level":1},{"date":"2026-12-03","count":2,"level":1},{"date":"2026-12-04","count":7,"level":1},{"date":"2026-12-05","count":3,"level":1},{"date":"2026-12-06","count":3,"level":1},{"date":"2026-12-07","count":11,"level":2},{"date":"2026-12-08","count":7,"level":1},{"date":"2026-12-09","count":2,"level":1},{"date":"2026-12-10","count":4,"level":1},{"date":"2026-12-11","count":0,"level":0},{"date":"2026-12-12","count":0,"level":0},{"date":"2026-12-13","count":0,"level":0},{"date":"2026-12-14","count":0,"level":0},{"date":"2026-12-15","count":9,"level":1},{"date":"2026-12-16","count":1,"level":1},{"date":"2026-12-17","count":1,"level":1},{"date":"2026-12-18","count":0,"level":0},{"date":"2026-12-19","count":37,"level":4},{"date":"2026-12-20","count":18,"level":2},{"date":"2026-12-21","count":7,"level":1},{"date":"2026-12-22","count":6,"level":1},{"date":"2026-12-23","count":2,"level":1},{"date":"2026-12-24","count":8,"level":1},{"date":"2026-12-25","count":8,"level":1}]}</script>
+  <script>
+    (() => {
+      const container = document.getElementById('contrib');
+      const scroll = container.querySelector('.contrib-scroll');
+      const months = container.querySelector('.contrib-months');
+      const grid = container.querySelector('.contrib-grid');
+      const countEl = container.querySelector('.contrib-count');
+      const tooltip = document.getElementById('contrib-tooltip');
+      const gap = 3;
+
+      function isValid(data) {
+        return Boolean(
+          data &&
+          Array.isArray(data.contributions) &&
+          data.contributions.length > 0 &&
+          data.contributions.every(d => d && typeof d.date === 'string' && typeof d.count === 'number')
+        );
+      }
+
+      function render(data) {
+        const days = data.contributions;
+        const pad = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
+        const weeks = Math.ceil((pad + days.length) / 7);
+        const cell = weeks > 53 ? Math.max(9, Math.floor((792 + gap) / weeks) - gap) : 12;
+        const step = cell + gap;
+        const gridWidth = weeks * step - gap;
+
+        container.style.setProperty('--cell', cell + 'px');
+        months.textContent = '';
+        grid.textContent = '';
+
+        for (let i = 0; i < pad; i++) {
+          grid.appendChild(document.createElement('div'));
+        }
+
+        const cellFrag = document.createDocumentFragment();
+        days.forEach(d => {
+          const el = document.createElement('div');
+          el.className = 'contrib-cell';
+          el.dataset.level = String(Math.max(0, Math.min(4, Number(d.level) || 0)));
+          el.dataset.date = d.date;
+          el.dataset.count = String(d.count);
+          cellFrag.appendChild(el);
+        });
+        grid.appendChild(cellFrag);
+
+        months.style.minWidth = grid.style.minWidth = gridWidth + 'px';
+
+        const monthFrag = document.createDocumentFragment();
+        days.forEach((d, i) => {
+          const date = new Date(d.date + 'T00:00:00Z');
+          const week = Math.floor((pad + i) / 7);
+          if (date.getUTCDate() === 1 && week <= weeks - 3) {
+            const label = document.createElement('span');
+            label.textContent = date.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+            label.style.left = week * step + 'px';
+            monthFrag.appendChild(label);
+          }
+        });
+        months.appendChild(monthFrag);
+
+        const total = data.total && typeof data.total === 'object'
+          ? Object.values(data.total)[0]
+          : null;
+        if (typeof total === 'number') {
+          countEl.textContent = total + ' contributions in the last year';
+        }
+
+        if (scroll.scrollWidth > scroll.clientWidth) {
+          scroll.scrollLeft = scroll.scrollWidth;
+        }
+      }
+
+      const hideTooltip = () => {
+        tooltip.style.display = 'none';
+      };
+
+      grid.addEventListener('mouseover', e => {
+        const target = e.target;
+        if (!target || !target.dataset || !target.dataset.date) return;
+        const dateStr = new Date(target.dataset.date + 'T00:00:00Z')
+          .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+        const n = Number(target.dataset.count);
+        tooltip.textContent = (n === 0 ? 'No contributions' : n + ' contribution' + (n === 1 ? '' : 's')) + ' on ' + dateStr;
+        tooltip.style.display = 'block';
+        const rect = target.getBoundingClientRect();
+        const tw = tooltip.offsetWidth;
+        tooltip.style.left = Math.max(8, Math.min(rect.left + rect.width / 2 - tw / 2, window.innerWidth - tw - 8)) + 'px';
+        const top = rect.top - tooltip.offsetHeight - 8;
+        tooltip.style.top = (top < 8 ? rect.bottom + 8 : top) + 'px';
+      });
+      grid.addEventListener('mouseout', hideTooltip);
+      window.addEventListener('scroll', hideTooltip, { passive: true });
+      scroll.addEventListener('scroll', hideTooltip, { passive: true });
+      document.addEventListener('touchstart', e => {
+        if (!(e.target instanceof Element) || !e.target.classList.contains('contrib-cell')) {
+          hideTooltip();
+        }
+      }, { passive: true });
+
+      // 1. Render immediately from embedded inline data (works under file:// with no network)
+      try {
+        const inlineData = JSON.parse(document.getElementById('contrib-inline').textContent);
+        if (isValid(inlineData)) render(inlineData);
+      } catch (_) {}
+
+      // 2. Try local contrib.json, then 3. live public endpoint
+      (async () => {
+        try {
+          const res = await fetch('contrib.json');
+          if (res.ok) {
+            const localData = await res.json();
+            if (isValid(localData)) render(localData);
+          }
+        } catch (_) {}
+
+        try {
+          const res = await fetch('https://github-contributions-api.jogruber.de/v4/winztonfas?y=last');
+          if (res.ok) {
+            const liveData = await res.json();
+            if (isValid(liveData)) render(liveData);
+          }
+        } catch (_) {}
+      })();
+    })();
+  </script>
+</body>
+</html>
